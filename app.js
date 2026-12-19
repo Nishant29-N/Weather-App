@@ -114,8 +114,24 @@ function renderForecast(list) {
     grouped.get(dateKey).push(item);
   });
 
-  // Skip today if more than 5 dates exist, then take up to 5 upcoming days
-  const todayKey = new Date().toISOString().split("T")[0];
+  // Use the city's current date (based on its timezone offset) for "today"
+  const tzOffset = lastWeatherData?.timezone || 0;
+  const cityNow = new Date((Date.now() / 1000 + tzOffset) * 1000);
+  const todayKey = cityNow.toISOString().split("T")[0];
+
+  // Update current card's L / H from today's forecast entries + current temp
+  const todayEntries = grouped.get(todayKey);
+  if (todayEntries && todayEntries.length > 0 && lastWeatherData) {
+    const temps = [
+      lastWeatherData.main.temp,
+      ...todayEntries.map((e) => e.main.temp_min),
+      ...todayEntries.map((e) => e.main.temp_max),
+    ];
+    if (minTempEl) minTempEl.textContent = formatTemp(Math.min(...temps));
+    if (maxTempEl) maxTempEl.textContent = formatTemp(Math.max(...temps));
+  }
+
+  // Skip today if more than 5 dates exist, then render up to 5 upcoming days
   let days = Array.from(grouped.entries());
   if (days.length > 5 && days[0][0] === todayKey) {
     days = days.slice(1);
@@ -126,7 +142,6 @@ function renderForecast(list) {
     const min = Math.min(...entries.map((e) => e.main.temp_min));
     const max = Math.max(...entries.map((e) => e.main.temp_max));
 
-    // Pick midday entry (12:00:00) for icon/description, else middle entry
     const rep =
       entries.find((e) => e.dt_txt.includes("12:00:00")) ||
       entries[Math.floor(entries.length / 2)];
