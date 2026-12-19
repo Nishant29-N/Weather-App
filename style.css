@@ -271,4 +271,281 @@ input {
 
 .unit-btn {
   min-width: 52px;
-  padding:
+  padding: 0 14px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.icon-btn:hover,
+.unit-btn:hover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Status Banner */
+.status-banner {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: #fecdd3;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MAIN TWO-COLUMN GRID
+   ========================================================================== */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.current-card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.current-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.city-name {
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.date-meta {
+  margin-top: 4px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.condition-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.current-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.temp-value {
+  font-size: clamp(3.8rem, 7vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.feels-line {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.feels-line strong {
+  color: var(--text-primary);
+}
+
+.weather-icon {
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+/* Metrics Strip */
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meta-pill {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-family: "DM Mono", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.meta-pill strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   5-DAY FORECAST
+   ========================================================================== */
+
+.forecast-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.forecast-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.forecast-head h2 {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.forecast-sub {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.forecast-container {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.forecast-item {
+  display: grid;
+  grid-template-columns: 78px 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.forecast-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(3px);
+}
+
+.forecast-day {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.forecast-item img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.forecast-meta {
+  min-width: 0;
+}
+
+.forecast-cond {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forecast-substats {
+  font-family: "DM Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.forecast-temp {
+  font-family: "DM Mono", monospace;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Loading State */
+.is-loading {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .app-wrap {
+    align-items: flex-start;
+    padding: 16px 12px 28px;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .current-card,
+  .forecast-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .weather-icon {
+    width: 98px;
+    height: 98px;
+  }
+
+  .forecast-item {
+    grid-template-columns: 64px 34px minmax(0, 1fr) auto;
+    padding: 9px 11px;
+  }
+}
