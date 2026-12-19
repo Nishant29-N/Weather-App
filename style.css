@@ -294,7 +294,48 @@ input {
   font-size: 0.84rem;
   font-weight: 600;
 }
+/* Current Min / Max Range */
+.range-line {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
 
+.range-low strong {
+  color: #7dd3fc;
+}
+
+.range-high strong {
+  color: #fbbf24;
+}
+
+.range-sep {
+  opacity: 0.45;
+}
+
+/* Forecast Min / Max Column */
+.forecast-temps {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "DM Mono", monospace;
+  white-space: nowrap;
+}
+
+.forecast-max {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.forecast-min {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
 /* ==========================================================================
    MAIN TWO-COLUMN GRID
    ========================================================================== */
