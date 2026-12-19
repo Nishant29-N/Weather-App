@@ -16,6 +16,8 @@ const dateTimeEl = document.getElementById("dateTime");
 const conditionBadgeEl = document.getElementById("conditionBadge");
 const tempValueEl = document.getElementById("tempValue");
 const feelsLikeEl = document.getElementById("feelsLike");
+const minTempEl = document.getElementById("minTemp");
+const maxTempEl = document.getElementById("maxTemp");
 const weatherIconEl = document.getElementById("weatherIcon");
 const humidityValueEl = document.getElementById("humidityValue");
 const windValueEl = document.getElementById("windValue");
@@ -85,6 +87,8 @@ function renderCurrentWeather(data) {
   conditionBadgeEl.textContent = weather.description;
   tempValueEl.textContent = formatTemp(data.main.temp);
   feelsLikeEl.textContent = formatTemp(data.main.feels_like);
+  if (minTempEl) minTempEl.textContent = formatTemp(data.main.temp_min);
+  if (maxTempEl) maxTempEl.textContent = formatTemp(data.main.temp_max);
   humidityValueEl.textContent = `${data.main.humidity}%`;
   windValueEl.textContent = formatWind(data.wind.speed);
   pressureValueEl.textContent = `${data.main.pressure} hPa`;
@@ -102,15 +106,38 @@ function renderForecast(list) {
   lastForecastList = list;
   forecastContainer.innerHTML = "";
 
-  // Pick one midday snapshot per day (up to 5 days)
-  const middayItems = list.filter((item) => item.dt_txt.includes("12:00:00")).slice(0, 5);
-  const itemsToRender = middayItems.length ? middayItems : list.filter((_, i) => i % 8 === 0).slice(0, 5);
+  // Group 3-hour forecast entries by date
+  const grouped = new Map();
+  list.forEach((item) => {
+    const dateKey = item.dt_txt.split(" ")[0];
+    if (!grouped.has(dateKey)) grouped.set(dateKey, []);
+    grouped.get(dateKey).push(item);
+  });
 
-  itemsToRender.forEach((item) => {
-    const date = new Date(item.dt * 1000);
-    const dayLabel = date.toLocaleDateString("en-US", { weekday: "short", day: "numeric" });
-    const icon = item.weather[0].icon;
-    const desc = item.weather[0].description;
+  // Skip today if more than 5 dates exist, then take up to 5 upcoming days
+  const todayKey = new Date().toISOString().split("T")[0];
+  let days = Array.from(grouped.entries());
+  if (days.length > 5 && days[0][0] === todayKey) {
+    days = days.slice(1);
+  }
+  days = days.slice(0, 5);
+
+  days.forEach(([_, entries]) => {
+    const min = Math.min(...entries.map((e) => e.main.temp_min));
+    const max = Math.max(...entries.map((e) => e.main.temp_max));
+
+    // Pick midday entry (12:00:00) for icon/description, else middle entry
+    const rep =
+      entries.find((e) => e.dt_txt.includes("12:00:00")) ||
+      entries[Math.floor(entries.length / 2)];
+
+    const date = new Date(rep.dt * 1000);
+    const dayLabel = date.toLocaleDateString("en-US", {
+      weekday: "short",
+      day: "numeric",
+    });
+    const icon = rep.weather[0].icon;
+    const desc = rep.weather[0].description;
 
     const row = document.createElement("div");
     row.className = "forecast-item";
@@ -119,9 +146,12 @@ function renderForecast(list) {
       <img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt="${desc}" />
       <div class="forecast-meta">
         <div class="forecast-cond">${desc}</div>
-        <div class="forecast-substats">${item.main.humidity}% • ${formatWind(item.wind.speed)}</div>
+        <div class="forecast-substats">${rep.main.humidity}% • ${formatWind(rep.wind.speed)}</div>
       </div>
-      <span class="forecast-temp">${formatTemp(item.main.temp)}</span>
+      <div class="forecast-temps" aria-label="Low ${formatTemp(min)}, High ${formatTemp(max)}">
+        <span class="forecast-min">${formatTemp(min)}</span>
+        <span class="forecast-max">${formatTemp(max)}</span>
+      </div>
     `;
     forecastContainer.appendChild(row);
   });
