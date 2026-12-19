@@ -1,52 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
-    <link rel="icon" type="image/x-icon" href="/images/clear.png">
-    <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1020" />
+    <title>Weather — Live Forecast</title>
+    <link rel="icon" type="image/x-icon" href="./images/clear.png" />
 
-</head>
-<body>
-    
-    <div class="card">
-        <div class="search">
-            <input type="text" placeholder="Enter City name" spellcheck="false">
-            <button>
-                <img src="./images/search.png" alt="search-btn">
-            </button>
-        </div>
-        
-        <div class="weather">
-            <img src="" alt="" class="weather-icon">
-            <h1 class="temp">22°C</h1>
-            <h2 class="city">Delhi</h2>
-            <div class="details">
-                <div class="col">
-                    <img src="/images/humidity.png" alt="">
-                    <div>
-                        <p class="humidity">50%</p>
-                        <p>Humidity</p>
-                    </div>
-                </div>
-                <div class="col">
-                    <img src="/images/wind.png" alt="">
-                    <div>
-                        <p class="wind">16kmph</p>
-                        <p>Wind Speed</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="forecast">
-            <h2>5-Day Forecast</h2>
-            <div class="forecast-container" id="forecast-container"></div>
-        </div>
+    <!-- Fonts: Manrope & DM Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="default">
+    <!-- Adaptive Atmospheric Backdrop -->
+    <div class="sky-backdrop" aria-hidden="true">
+      <div class="sky-orb orb-a"></div>
+      <div class="sky-orb orb-b"></div>
+      <div class="sky-grid"></div>
     </div>
 
+    <main class="app-wrap">
+      <section class="weather-shell" aria-label="Weather Dashboard">
+        <!-- Top Search & Controls Bar -->
+        <header class="top-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="cityInput"
+              placeholder="Search city, town, or village..."
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="Enter city name"
+            />
+            <button type="button" id="searchBtn" class="search-btn" aria-label="Search weather">
+              Search
+            </button>
+          </div>
+
+          <div class="top-actions">
+            <button
+              type="button"
+              id="locateBtn"
+              class="icon-btn"
+              title="Use current location"
+              aria-label="Use current location"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                <circle cx="12" cy="12" r="7"></circle>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="unitToggleBtn"
+              class="unit-btn"
+              aria-label="Toggle Celsius and Fahrenheit"
+            >
+              °C
+            </button>
+          </div>
+        </header>
+
+        <!-- Inline Status / Error Banner -->
+        <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+
+        <!-- Main Current Weather Hero -->
+        <div class="hero-grid">
+          <div class="current-card glass-card">
+            <div class="current-head">
+              <div>
+                <h1 id="cityName" class="city-name">Delhi</h1>
+                <p id="dateTime" class="date-meta">Loading local time...</p>
+              </div>
+              <span id="conditionBadge" class="condition-badge">Clear Sky</span>
+            </div>
+
+            <div class="current-main">
+              <div class="temp-block">
+                <span id="tempValue" class="temp-value">22°</span>
+                <p class="feels-line">
+                  Feels like <strong id="feelsLike">22°</strong>
+                </p>
+              </div>
+              <img
+                id="weatherIcon"
+                class="weather-icon"
+                src="https://openweathermap.org/img/wn/01d@4x.png"
+                alt="Weather condition icon"
+              />
+            </div>
+
+            <div class="meta-strip">
+              <div class="meta-pill">
+                <span class="meta-label">Humidity</span>
+                <strong id="humidityValue">50%</strong>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-label">Wind</span>
+                <strong id="windValue">16 km/h</strong>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-label">Pressure</span>
+                <strong id="pressureValue">1012 hPa</strong>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-label">Visibility</span>
+                <strong id="visibilityValue">10 km</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Day Forecast Card -->
+          <div class="forecast-card glass-card">
+            <div class="forecast-head">
+              <h2>5-Day Forecast</h2>
+              <span class="forecast-sub">Midday outlook</span>
+            </div>
+            <div class="forecast-container" id="forecast-container"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <script src="app.js"></script>
-
-
-</body>
+  </body>
 </html>
